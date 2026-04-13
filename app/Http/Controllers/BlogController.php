@@ -29,7 +29,18 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'content' => 'required|string',
+        ]);
+
+        $blog = Blog::create([
+            'title' => $validated['title'],
+            'content' => $validated['content'],
+            'user_id' => auth()->id(),
+        ]);
+
+        return redirect()->route('blogs.show', $blog)->with('success', 'Blog post created successfully!');
     }
 
     /**
